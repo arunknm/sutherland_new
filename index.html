@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sutherland - Digital Outcomes</title>
+<link rel="preconnect" href="https://fonts.cdnfonts.com">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/proxima-nova-2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+
+  /* ===== CUSTOM PROPERTIES (for animatable gradient angles) ===== */
+  @property --nav-search-stroke-angle {
+    syntax: '<angle>';
+    initial-value: 135deg;
+    inherits: false;
+  }
+  @property --nav-contact-stroke-angle {
+    syntax: '<angle>';
+    initial-value: 135deg;
+    inherits: false;
+  }
+  @property --cta-gradient-angle {
+    syntax: '<angle>';
+    initial-value: 131.86deg;
+    inherits: false;
+  }
+  @property --cta-gradient-stop1 {
+    syntax: '<percentage>';
+    initial-value: 63.436%;
+    inherits: false;
+  }
+  @property --cta-gradient-stop2 {
+    syntax: '<percentage>';
+    initial-value: 98.084%;
+    inherits: false;
+  }
+
+  /* ===== RESET ===== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html {
+    overflow-x: hidden;
+  }
+  body {
+    font-family: 'Proxima Nova', system-ui, -apple-system, sans-serif;
+    color: #00001b;
+    background: #fff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* ===== DESIGN TOKENS (from Figma) ===== */
+  :root {
+    /* Colors */
+    --white: #ffffff;
+    --black: #00001b;
+    --dark-blue: #0f0e2d;
+    --midnight-blue: #26235d;
+    --electric-blue: #12acf7;
+    --charcoal-blue: #6ca2cb;
+    --grey-20: #dddddd;
+    --grey-30: #c5c7c5;
+    --neutral-blue: #ddebf6;
+    --electric-pink: rgba(244, 28, 92, 0.7);
+
+    /* Spacing */
+    --margin: 60px;
+    --pad-xl: 80px;
+    --pad-m: 40px;
+    --pad-sm: 32px;
+    --pad-s: 20px;
+    --pad-cards-xxxxl: 60px;
+    --pad-cards-xxl: 40px;
+    --pad-cards-xl: 32px;
+    --pad-cards-ll: 24px;
+    --pad-cards-l: 20px;
+    --pad-cards-m: 16px;
+    --pad-cards-s: 12px;
+    --pad-cards-xs: 8px;
+
+    /* Corner Radius */
+    --radius-xxxl: 40px;
+    --radius-xxl: 24px;
+    --radius-xl: 20px;
+    --radius-l: 16px;
+    --radius-m: 8px;
+    --radius-s: 4px;
+
+    /* Type Scale (from Figma typography system) */
+    --dis-1: 100px;   /* Display 1 */
+    --dis-2: 64px;     /* Display 2 */
+    --h1: 48px;        /* Heading 1 */
+    --h2: 48px;        /* Heading 2 */
+    --h3: 40px;        /* Heading 3 */
+    --h4: 32px;        /* Heading 4 */
+    --h5: 24px;        /* Heading 5 */
+    --h6: 20px;        /* Heading 6 */
+    --p1: 18px;        /* Paragraph 1 */
+    --p2: 16px;        /* Paragraph 2 */
+    --p3: 14px;        /* Paragraph 3 */
+    --cta: 18px;       /* CTA */
+    --tag: 14px;       /* Tag */
+
+    /* Line Heights (from Figma typography system) */
+    --lh-dis-1: 104px;
+    --lh-dis-2: 72px;
+    --lh-h1: 60px;
+    --lh-h2: 48px;
+    --lh-h3: 44px;
+    --lh-h4: 36px;
+    --lh-h5: 32px;
+    --lh-h6: 24px;
+    --lh-p1: 32px;
+    --lh-p1-s: 22px;
+    --lh-p1-semi: 24px;
+    --lh-p2: 20px;
+    --lh-p3: 16px;
+    --lh-cta: 18px;
+    --lh-tag: 16px;
+
+    /* Responsive content width */
+    --content-width: 1320px;
+    --screen-width: 1440px;
+  }
+
+  @media (min-width: 1600px) {
+    :root {
+      --content-width: 1480px;
+      --screen-width: 1600px;
+      --margin: 60px;
+    }
+  }
+  @media (min-width: 1700px) {
+    :root {
+      --content-width: 1560px;
+      --screen-width: 1700px;
+      --margin: 70px;
+    }
+  }
+  @media (min-width: 1920px) {
+    :root {
+      --content-width: 1760px;
+      --screen-width: 1920px;
+      --margin: 80px;
+      --pad-xl: 107px;
+      --pad-m: 53px;
+      --pad-sm: 43px;
+      --pad-s: 27px;
+      --pad-cards-xxxxl: 80px;
+      --pad-cards-xxl: 53px;
+      --pad-cards-xl: 43px;
+      --pad-cards-ll: 32px;
+      --pad-cards-l: 27px;
+      --pad-cards-m: 21px;
+      --pad-cards-s: 16px;
+      --pad-cards-xs: 11px;
+      --radius-xxxl: 53px;
+      --radius-xxl: 32px;
+      --radius-xl: 27px;
+      --radius-l: 21px;
+      --radius-m: 11px;
+      --radius-s: 5px;
+      --dis-1: 133px;
+      --dis-2: 85px;
+      --h1: 64px;
+      --h2: 64px;
+      --h3: 53px;
+      --h4: 43px;
+      --h5: 32px;
+      --h6: 27px;
+      --p1: 24px;
+      --p2: 21px;
+      --p3: 19px;
+      --cta: 24px;
+      --tag: 19px;
+      --lh-dis-1: 139px;
+      --lh-dis-2: 96px;
+      --lh-h1: 80px;
+      --lh-h2: 64px;
+      --lh-h3: 59px;
+      --lh-h4: 48px;
+      --lh-h5: 43px;
+      --lh-h6: 32px;
+      --lh-p1: 43px;
+      --lh-p1-s: 29px;
+      --lh-p1-semi: 32px;
+      --lh-p2: 27px;
+      --lh-p3: 21px;
+      --lh-cta: 24px;
+      --lh-tag: 21px;
+    }
+  }
+
+  /* ===== CONTAINER ===== */
+  .container {
+    width: var(--content-width);
+    margin: 0 auto;
+  }
+  .section-pad {
+    padding-left: var(--margin);
+    padding-right: var(--margin);
+  }
+
+  /* ===== NAVIGATION ===== */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding-top: var(--pad-m);
+    padding-bottom: 0;
+    transition: background 0.25s ease, backdrop-filter 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease;
+  }
+  .nav.scrolled {
+    background: rgba(6, 23, 103, 0.55);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    padding-top: 16px;
+    padding-bottom: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    border-radius: 0 0 40px 40px;
+  }
+  .nav.scrolled.over-light {
+    background: rgba(6, 23, 103, 0.9);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  }
+  .nav-inner {
+    width: var(--content-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--pad-cards-ll);
+  }
+  .nav-logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+  .nav-logo-img {
+    height: 32px;
+    width: auto;
+    display: block;
+  }
+  .nav-menu {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--pad-cards-m);
+  }
+  .nav-links-pill {
+    position: relative;
+    flex: 1;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px var(--pad-cards-xl);
+    border-radius: var(--radius-xxl) var(--radius-s) var(--radius-xxl) var(--radius-xxl);
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+  }
+  .nav-links-pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg,
+      rgba(255,255,255,0.4) 0%,
+      rgba(255,255,255,0) 41%,
+      rgba(255,255,255,0) 57%,
+      rgba(255,255,255,0.1) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .nav-links-pill a {
+    font-size: var(--cta);
+    line-height: var(--lh-cta);
+    color: var(--grey-30);
+    font-weight: 400;
+    transition: color 0.25s ease;
+  }
+  .nav-links-pill a:hover {
+    color: var(--electric-blue);
+  }
+
+  /* ===== NAV DROPDOWN (Capabilities hover) ===== */
+  .nav-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav-item-link {
+    font-size: var(--cta);
+    line-height: var(--lh-cta);
+    color: var(--grey-30);
+    font-weight: 400;
+    transition: color 0.25s ease;
+  }
+  .nav-item--dropdown:hover > .nav-item-link {
+    color: var(--electric-blue);
+  }
+  .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: -40px;
+    padding-top: 34px; /* visual gap + hover bridge */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+    z-index: 1000;
+  }
+  .nav-item--dropdown:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0s;
+  }
+  .nav-dropdown-panel {
+    position: relative;
+    background: linear-gradient(135deg, #1e3f9c 0%, #081a5c 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 40px 48px;
+    min-width: 820px;
+    box-shadow: 0 20px 60px rgba(0,0,20,0.45);
+  }
+  .nav-dropdown-panel::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 72px;
+    width: 22px;
+    height: 11px;
+    background: #1e3f9c;
+    border-radius: 22px 22px 0 0;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 0;
+  }
+  .nav-dropdown-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+  .nav-dropdown-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .nav-dropdown-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 22px;
+    color: var(--white);
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .nav-dropdown-icon {
+    color: var(--electric-blue);
+    flex-shrink: 0;
+  }
+  .nav-dropdown-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .nav-dropdown-list a {
+    color: rgba(255,255,255,0.9);
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    display: inline-block;
+  }
+  .nav-dropdown-list a:hover {
+    color: var(--electric-blue);
+  }
+  /* Industries dropdown — single column, hug content */
+  .nav-dropdown--industries .nav-dropdown-panel {
+    min-width: 0;
+    width: max-content;
+    padding: 36px 44px;
+  }
+  .nav-search {
+    position: relative;
+    width: 365px;
+    height: 48px;
+    border-radius: var(--radius-xxl) var(--radius-s) var(--radius-xxl) var(--radius-xxl);
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px var(--pad-cards-xl);
+    gap: var(--pad-cards-ll);
+    cursor: pointer;
+    transition: background 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-search::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(var(--nav-search-stroke-angle, 135deg),
+      rgba(255,255,255,0.4) 0%,
+      rgba(255,255,255,0) 41%,
+      rgba(255,255,255,0) 57%,
+      rgba(255,255,255,0.3) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: --nav-search-stroke-angle 0.8s linear;
+  }
+  @keyframes nav-search-stroke-spin {
+    from { --nav-search-stroke-angle: 135deg; }
+    to   { --nav-search-stroke-angle: 495deg; }
+  }
+  .nav-search:hover::before {
+    animation: nav-search-stroke-spin 4s cubic-bezier(0.2, 0.8, 0.8, 0.2) infinite;
+  }
+  .nav-search-text {
+    font-size: var(--cta);
+    color: var(--white);
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+  }
+  .nav-search:hover .nav-search-text {
+    opacity: 1;
+  }
+  .nav-contact {
+    position: relative;
+    background: var(--electric-pink);
+    backdrop-filter: blur(50px);
+    border: none;
+    border-radius: var(--radius-xxl) var(--radius-s) var(--radius-xxl) var(--radius-xxl);
+    padding: var(--pad-cards-m) var(--pad-cards-ll);
+    color: var(--white);
+    font-size: var(--cta);
+    line-height: var(--lh-cta);
+    font-weight: 400;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: background 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-contact:hover {
+    background: rgb(244, 28, 92);
+  }
+  .nav-contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1.4px;
+    border-radius: inherit;
+    background: linear-gradient(var(--nav-contact-stroke-angle, 135deg),
+      rgba(255,255,255,0.4) 0%,
+      rgba(255,255,255,0) 41%,
+      rgba(255,255,255,0) 57%,
+      rgba(255,255,255,0.1) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: --nav-contact-stroke-angle 1.5s linear;
+  }
+  .nav-contact:hover::before {
+    --nav-contact-stroke-angle: 315deg;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: #0F0E30;
+    position: relative;
+    overflow: hidden;
+    padding: 0 var(--margin);
+  }
+  .hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-video-mobile { display: none; }
+  .hero-main {
+    width: var(--content-width);
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 1040px;
+  }
+  .hero-text-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--pad-cards-l);
+    padding-top: 95px; /* offset for nav */
+  }
+  .hero h1 {
+    font-family: 'Montserrat', 'Proxima Nova', sans-serif;
+    font-size: var(--dis-1);
+    font-weight: 700;
+    line-height: var(--lh-dis-1);
+    letter-spacing: 0;
+    background: radial-gradient(ellipse 90% 90% at 100% 100%, #8fa9d4 0%, #b0c2e3 25%, #ffffff 70%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: var(--h5);
+    font-weight: 400;
+    line-height: var(--lh-h5);
+    color: var(--grey-20);
+    letter-spacing: 0;
+  }
+  .hero-subtitle strong {
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 700;
+    color: var(--grey-20);
+  }
+
+  /* CTA Button — from Figma nodes 10:1264 (Normal) + 10:1269 (Hover) */
+  .cta-light-blue {
+    position: relative;
+    isolation: isolate; /* contain negative-z ::before behind text */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pad-cards-s);  /* 12 */
+    /* Normal gradient pre-composed against the dark-navy backdrop so
+       the ::before hover overlay can cleanly replace it without
+       double-stacking translucent layers. Same visual as Figma. */
+    background:
+      radial-gradient(ellipse 65px 27.5px at 82.6px 42.6px,
+        rgba(255, 255, 255, 0.35) 0%,
+        rgba(255, 255, 255, 0) 70%),
+      linear-gradient(131.86deg,
+        rgb(16, 90, 144) 63.436%,
+        rgb(31, 133, 152) 98.084%);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    /* TL 24 (xxl) / TR 4 (s) / BR 20 (xl) / BL 24 (xxl) */
+    border-radius: var(--radius-xxl) var(--radius-s) var(--radius-xl) var(--radius-xxl);
+    padding: var(--pad-cards-s) var(--pad-cards-ll) var(--pad-cards-s) var(--pad-cards-l);
+    color: var(--white);
+    font-size: 16px;       /* Type scale/CTA */
+    line-height: 18px;     /* Line Height/CTA */
+    font-weight: 400;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    width: fit-content;
+    text-decoration: none;
+    overflow: hidden;
+    transition: box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* Hover overlay: Figma Variant-Hover gradient + brighter highlight,
+     pre-composed against the same dark-navy backdrop so it fully
+     replaces the normal gradient with no translucent stacking. */
+  .cta-light-blue::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 65px 27.5px at 82.6px 42.6px,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0) 70%),
+      linear-gradient(164.17deg,
+        rgb(16, 90, 144) 54.951%,
+        rgb(31, 133, 152) 74.517%);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1; /* behind text + dot, inside stacking context */
+    transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* Gradient stroke — same spec as main banner menu pills (135deg 0.4→0→0→0.1) */
+  .cta-light-blue::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1.4px;
+    border-radius: inherit;
+    background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0) 41%,
+      rgba(255, 255, 255, 0) 57%,
+      rgba(255, 255, 255, 0.1) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .cta-light-blue > * {
+    position: relative;
+    z-index: 1;
+  }
+  /* Hover state — from Figma node 10:1269 (Variant Hover).
+     Crossfade: ::before holds the hover gradient, we just fade it in. */
+  .cta-light-blue:hover {
+    box-shadow:
+      0 2px 16px rgba(42, 213, 221, 0.4),  /* teal glow */
+      0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  .cta-light-blue:hover::before {
+    opacity: 1;
+  }
+  /* Dot: electric-blue at rest → white on hover */
+  .cta-light-blue .cta-dot {
+    transition: background 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .cta-light-blue:hover .cta-dot {
+    background: var(--white);
+  }
+  .cta-dot {
+    width: 10px; height: 10px;
+    background: var(--white);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  /* Dot inside the light-blue glass CTA is electric blue per Figma */
+  .cta-light-blue .cta-dot {
+    background: var(--electric-blue);
+  }
+
+  /* Hero Cards */
+  .hero-cards {
+    display: flex;
+    gap: var(--pad-cards-l);
+    padding-bottom: var(--pad-cards-l);
+    padding-top: 60px;
+  }
+  .hero-card {
+    position: relative;
+    width: 427px;
+    flex-shrink: 0;
+    border-radius: var(--radius-xxl) var(--radius-m) var(--radius-xxl) var(--radius-xxl);
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg,
+      rgba(255,255,255,0.4) 0%,
+      rgba(255,255,255,0) 41%,
+      rgba(255,255,255,0) 57%,
+      rgba(255,255,255,0.1) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .hero-card-content {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    mix-blend-mode: darken;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
+    /* Safari: border-radius on parent + overflow:hidden doesn't clip
+       <video> reliably. Round the video's top corners directly to match
+       the card's TL/TR radii (flat at the bottom where the image joins). */
+    border-radius: var(--radius-xxl) var(--radius-m) 0 0;
+  }
+  .hero-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, #000 0%, rgba(0,0,0,0) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: var(--radius-xxl) var(--radius-m) 0 0;
+  }
+  .hero-card-stat-row {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-card-value,
+  .hero-card-label {
+    transition: color 0.3s ease;
+  }
+  .hero-card:hover .hero-card-video,
+  .hero-card:hover .hero-card-overlay {
+    opacity: 1;
+  }
+  .hero-card:hover .hero-card-value {
+    color: var(--electric-blue);
+  }
+  .hero-card:hover .hero-card-label {
+    color: var(--white);
+  }
+  .hero-card-content {
+    padding: var(--pad-cards-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--pad-cards-l);
+  }
+  .hero-card-stat-row {
+    display: flex;
+    align-items: center;
+    gap: var(--pad-cards-s);
+  }
+  .hero-card-value {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 44px;
+    color: var(--white);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hero-card-label {
+    font-size: var(--p1);
+    font-weight: 400;
+    line-height: var(--lh-p1-s);
+    color: var(--grey-20);
+    letter-spacing: 0;
+  }
+  .hero-card-image {
+    width: 100%;
+    height: 231px;
+    border-radius: var(--radius-l) var(--radius-l) var(--radius-l) 0;
+    overflow: hidden;
+  }
+  .hero-card-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .hero-card:hover .hero-card-image img {
+    transform: scale(1.08);
+  }
+  .hero-dots {
+    display: flex;
+    justify-content: center;
+    padding-bottom: var(--pad-cards-l);
+  }
+
+  @media (min-width: 1600px) {
+    .hero-card { width: calc((var(--content-width) - var(--pad-cards-l) * 2) / 3); }
+    .hero-main { min-height: 1160px; }
+  }
+
+
+  /* ===== ABOUT SECTION ===== */
+  .about {
+    background: linear-gradient(181deg, #0f0e2d 1.2%, #084789 99.8%);
+    border-radius: 0 0 var(--radius-xxxl) var(--radius-xxxl);
+    padding: var(--pad-xl) var(--margin);
+    position: relative;
+    overflow: hidden;
+    min-height: 652px;
+  }
+  .about-inner {
+    width: var(--content-width);
+    margin: 0 auto;
+    display: flex;
+    gap: var(--pad-cards-xxxxl);
+    align-items: flex-start;
+  }
+  .about-left {
+    flex: 1;
+    min-width: 0;
+  }
+  .about-title {
+    font-size: var(--h2);
+    font-weight: 400;
+    line-height: var(--lh-h2);
+    color: var(--grey-30);
+    letter-spacing: 0;
+  }
+  .about-right {
+    width: 658px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pad-cards-xxl);
+  }
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pad-cards-l);
+  }
+  .services-list li {
+    font-size: var(--h2);
+    font-weight: 400;
+    line-height: var(--lh-h2);
+    color: var(--electric-blue);
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: color 0.5s ease, transform 0.5s ease;
+  }
+  .services-list li:hover {
+    color: var(--white);
+    transform: translateX(20px);
+  }
+  /* Desktop: hide mobile-only icon + chevron markup */
+  .services-icon,
+  .services-chevron {
+    display: none;
+  }
+  .about-desc {
+    font-size: var(--h5);
+    font-weight: 400;
+    line-height: var(--lh-h5);
+    color: var(--grey-20);
+    letter-spacing: 0;
+  }
+  .about-torus {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    max-width: 572px;
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  @media (min-width: 1600px) {
+    .about-right { width: calc(var(--content-width) * 658 / 1320); }
+  }
+
+
+  /* ===== AI SEARCH ===== */
+  .ai-search {
+    background: var(--white);
+    border-radius: 60px 60px 0 0;
+    position: relative;
+  }
+  .ai-search-wrap {
+    background: var(--neutral-blue);
+    border-radius: 0 0 var(--radius-xxxl) var(--radius-xxxl);
+    padding: var(--pad-xl) var(--margin);
+    overflow: hidden;
+    position: relative;
+  }
+  .ai-search-inner {
+    width: var(--content-width);
+    margin: 0 auto;
+  }
+  .search-bar {
+    position: relative;
+    background: var(--white);
+    border-radius: 60px 4px 20px 60px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 60px;
+    gap: var(--pad-cards-xl);
+    backdrop-filter: blur(25px);
+    box-shadow: 0 4px 51px rgba(18, 172, 247, 0.2);
+  }
+  .search-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg,
+      rgba(38,35,93,0.4) 0%,
+      rgba(38,35,93,0) 41%,
+      rgba(38,35,93,0) 57%,
+      rgba(38,35,93,0.1) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .search-icon {
+    width: 41px; height: 41px;
+    flex-shrink: 0;
+  }
+  .search-text {
+    font-size: var(--h4);
+    font-weight: 400;
+    line-height: var(--lh-h4);
+    color: var(--midnight-blue);
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  .search-select {
+    padding: 6px var(--pad-cards-l);
+    border: 1px solid var(--electric-blue);
+    border-radius: var(--radius-xl);
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: var(--p1);
+    line-height: var(--lh-p1-s);
+    color: var(--midnight-blue);
+    background: rgba(255,255,255,0.71);
+    backdrop-filter: blur(5.7px);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 5l3 3 3-3' stroke='%2326235d' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+  }
+  .search-cta {
+    margin-left: auto;
+    background: linear-gradient(150deg, var(--midnight-blue) 63%, var(--electric-blue) 118%);
+    color: var(--white);
+    padding: var(--pad-cards-s) var(--pad-cards-ll) var(--pad-cards-s) var(--pad-cards-l);
+    border-radius: var(--radius-xxl) var(--radius-xl) var(--radius-xxl) var(--radius-s);
+    font-size: var(--cta);
+    line-height: var(--lh-cta);
+    font-weight: 400;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pad-cards-s);
+    border: 1.4px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    backdrop-filter: blur(50px);
+  }
+  .search-powered {
+    text-align: right;
+    margin-top: var(--pad-m);
+    font-size: var(--p2);
+    line-height: var(--lh-p2);
+    color: var(--black);
+    opacity: 0.8;
+    letter-spacing: 0;
+  }
+  .search-powered strong {
+    color: var(--black);
+    font-weight: 700;
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: var(--content-width);
+  }
+  .section-title {
+    font-size: var(--h2);
+    font-weight: 400;
+    line-height: var(--lh-h2);
+    color: var(--midnight-blue);
+    letter-spacing: 0;
+  }
+  .section-nav {
+    display: flex;
+    gap: var(--pad-cards-m);
+  }
+  .section-nav-btn {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-xxl);
+    background: var(--charcoal-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    color: var(--white);
+    font-size: 16px;
+  }
+
+  /* ===== OUTCOMES IN ACTION ===== */
+  .outcomes {
+    background: var(--white);
+    padding: var(--pad-xl) var(--margin);
+  }
+  .outcomes-inner {
+    width: var(--content-width);
+    margin: 0 auto;
+  }
+  .outcomes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+  /* Desktop: extra cards hidden so layout is unchanged; the wrapper
+     is a plain block div (visually identical to the card being direct
+     child, since only the first card is visible). */
+  .outcomes-card--extra { display: none; }
+  .outcomes-pagination { display: none; }
+  .outcomes-nav {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .outcomes-nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--charcoal-blue);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 16px;
+  }
+  .outcomes-card {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    border-radius: var(--radius-xxl);
+    overflow: hidden;
+  }
+  .outcomes-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .outcomes-pill-tag {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: rgba(255,255,255,0.95);
+    color: var(--midnight-blue);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: var(--p3);
+    line-height: var(--lh-p3);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  /* 60% overlay — floating panel bottom-left */
+  .outcomes-overlay {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: rgba(15, 14, 45, 0.82);
+    backdrop-filter: blur(16px);
+    border-radius: var(--radius-l);
+    padding: 28px 32px;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+  }
+  .outcomes-big-stat {
+    font-size: 60px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .outcomes-overlay-label {
+    font-size: var(--p3);
+    line-height: var(--lh-p3);
+    color: rgba(255,255,255,0.7);
+    margin-top: 8px;
+  }
+  .outcomes-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pad-cards-s);
+    margin-top: 16px;
+    background: rgba(18, 172, 247, 0.25);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(18, 172, 247, 0.5);
+    border-radius: 100px;
+    padding: 8px 20px;
+    color: var(--white);
+    font-size: var(--p3);
+    line-height: var(--lh-p3);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    width: fit-content;
+  }
+  /* Stat pills row — spans from overlay to right edge */
+  .outcomes-stats {
+    position: absolute;
+    bottom: 24px;
+    left: 428px;   /* overlay max-width(380) + left(24) + gap(24) */
+    right: 24px;
+    display: flex;
+    gap: 12px;
+  }
+  .outcomes-stat-pill {
+    flex: 1;
+    background: rgba(108, 162, 203, 0.18);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(108, 162, 203, 0.3);
+    border-radius: var(--radius-l);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+  }
+  .outcomes-stat-pill:hover {
+    background: rgba(108, 162, 203, 0.28);
+  }
+  .outcomes-stat-num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .outcomes-stat-label {
+    font-size: var(--p3);
+    color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+    line-height: var(--lh-p3);
+  }
+
+  /* ===== INDUSTRY FOCUS ===== */
+  .industry {
+    background: var(--white);
+    padding: var(--pad-xl) var(--margin);
+  }
+  .industry-inner {
+    width: var(--content-width);
+    margin: 0 auto;
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1; /* above bg element */
+  }
+  .industry-left {
+    width: 300px;
+    flex-shrink: 0;
+  }
+  .industry-subtitle {
+    font-size: var(--p1);
+    line-height: var(--lh-p1);
+    color: var(--black);
+    font-weight: 400;
+    margin-top: var(--pad-s);
+  }
+  .industry-right {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+  .industry-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .industry-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(38, 35, 93, 0.1);
+    font-size: var(--p1);
+    line-height: var(--lh-p1-semi);
+    font-weight: 600;
+    color: var(--midnight-blue);
+    cursor: pointer;
+  }
+  .industry-col:first-child .industry-item:last-child,
+  .industry-col:last-child .industry-item:last-child {
+    border-bottom: none;
+  }
+  .industry-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  /* ===== PARTNERS ===== */
+  .partners {
+    background: var(--white);
+    padding: 0 var(--margin) var(--pad-xl);
+  }
+  /* Combined industry + partners wrapper */
+  .industry-partners-wrap {
+    position: relative;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .industry-bg-el {
+    position: absolute;
+    top: 148px;
+    left: 0;
+    width: 45%;
+    max-width: 640px;
+    pointer-events: none;
+    display: block;
+    z-index: 0;
+  }
+  .partners-inner {
+    width: var(--content-width);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1; /* above bg element */
+  }
+  .partners-title {
+    font-size: var(--h2);
+    font-weight: 400;
+    line-height: var(--lh-h2);
+    color: var(--midnight-blue);
+    margin-bottom: 40px;
+  }
+  .partners-card {
+    background: linear-gradient(120deg, #f0f5fb 0%, #dce8f5 60%, #ccddf0 100%);
+    border-radius: var(--radius-xxl);
+    padding: 52px 80px;
+    display: flex;
+    align-items: center;
+  }
+  .partners-group {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 40px;
+  }
+  .partners-separator {
+    height: 110px;
+    width: auto;
+    flex-shrink: 0;
+    margin: 0 32px;
+    opacity: 0.5;
+  }
+  .partner-logo-img {
+    max-height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* ===== INSIGHTS ===== */
+  .insights {
+    background: var(--dark-blue);
+  }
+  .insights-wrap {
+    background: var(--neutral-blue);
+    border-radius: 0 0 var(--radius-xxxl) var(--radius-xxxl);
+    padding: var(--pad-xl) var(--margin);
+    overflow: hidden;
+  }
+  .insights-inner {
+    width: var(--content-width);
+    margin: 0 auto;
+  }
+  .insights-inner .section-header {
+    align-items: center;
+  }
+  .insights-cards {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .insight-card {
+    flex: 1;
+    height: 371px;
+    background: var(--white);
+    border-radius: var(--radius-xxl);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .insight-card-text {
+    padding: 32px 32px 20px;
+    flex-shrink: 0;
+  }
+  .insight-title {
+    font-size: var(--h4);
+    font-weight: 400;
+    line-height: var(--lh-h4);
+    color: var(--black);
+  }
+  .insight-image {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .insight-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .insight-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: var(--tag);
+    line-height: var(--lh-tag);
+    color: var(--dark-blue);
+    font-weight: 400;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: var(--radius-m) var(--radius-m) var(--radius-m) 0;
+    padding: 5px var(--pad-cards-s);
+  }
+  .insights-pagination {
+    display: flex;
+    justify-content: center;
+    gap: var(--pad-cards-s);
+    margin-top: var(--pad-cards-xl);
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #c0c8d4;
+  }
+  .dot.active {
+    width: 16px;
+    border-radius: 8px;
+    background: var(--midnight-blue);
+  }
+
+  @media (min-width: 1600px) {
+    .hero-card { width: calc((var(--content-width) - var(--pad-cards-l) * 2) / 3); }
+  }
+
+  /* ===== CONTACT CTA ===== */
+  .contact {
+    background: var(--dark-blue);
+    border-radius: 0 0 var(--radius-xxxl) var(--radius-xxxl);
+    padding: 0 var(--margin);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-inner {
+    width: var(--content-width);
+    margin: 0 auto;
+    display: flex;
+    gap: var(--pad-m);
+    align-items: center;
+    height: 353px;
+  }
+  .contact-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pad-cards-xl);
+    position: relative;
+    z-index: 1;
+  }
+  .contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pad-cards-l);
+  }
+  .contact-title {
+    font-size: var(--dis-2);
+    font-weight: 400;
+    line-height: var(--lh-dis-2);
+    color: var(--electric-blue);
+    letter-spacing: 0;
+  }
+  .contact-desc {
+    font-size: var(--p1);
+    font-weight: 400;
+    line-height: var(--lh-p1-s);
+    color: var(--white);
+    letter-spacing: 0;
+  }
+  .contact-right {
+    flex: 1;
+    position: relative;
+    align-self: stretch;
+  }
+  .contact-video {
+    position: absolute;
+    width: 668px;
+    height: 353px;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    pointer-events: none;
+    display: block;
+    mix-blend-mode: lighten;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #0f1944;
+    padding: var(--pad-xl) var(--margin) var(--pad-m);
+  }
+  .footer-inner {
+    width: var(--content-width);
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 48px;
+  }
+  .footer-links {
+    display: flex;
+    gap: var(--pad-cards-xxl);
+  }
+  .footer-links a {
+    font-size: var(--cta);
+    line-height: var(--lh-cta);
+    color: rgba(255,255,255,0.7);
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+  }
+  .footer-logo-img {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: var(--pad-cards-xl);
+  }
+  .footer-social {
+    display: flex;
+    gap: var(--pad-cards-l);
+  }
+  .footer-social a {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+  }
+  .footer-legal {
+    display: flex;
+    gap: var(--pad-cards-ll);
+    font-size: 12px;
+  }
+  .footer-legal a { color: rgba(255,255,255,0.5); }
+  .footer-legal span { color: rgba(255,255,255,0.2); }
+
+  /* ===== 1700px OVERRIDES (~1.18x scale) ===== */
+  @media (min-width: 1700px) {
+    /* Nav */
+    .nav-logo-img { height: 36px; }
+    .nav-links-pill { height: 52px; }
+    .nav-search { width: 420px; height: 52px; }
+
+    /* Hero */
+    .hero-main { min-height: 1100px; }
+    .hero-card-value { font-size: 44px; }
+    .hero-card-image { height: 240px; }
+
+    /* Outcomes */
+    .outcomes-card { height: 620px; }
+    .outcomes-overlay { max-width: 430px; }
+    .outcomes-big-stat { font-size: 68px; }
+    .outcomes-stats { left: 486px; }
+
+    /* Industry */
+    .industry-bg-el { top: 170px; max-width: 720px; }
+
+    /* Insights */
+    .insight-card { height: 430px; }
+
+    /* Contact */
+    .contact-inner { height: 397px; }
+    .contact-video { width: 751px; height: 397px; }
+  }
+
+  /* ===== 1920px COMPONENT OVERRIDES (1.333x hardcoded values) ===== */
+  @media (min-width: 1920px) {
+    /* Nav */
+    .nav-logo-img { height: 43px; }
+    .nav-links-pill { height: 64px; padding: 8px var(--pad-cards-xl); }
+    .nav-search { width: 487px; height: 64px; padding: 8px var(--pad-cards-xl); }
+    .nav-contact { border-width: 1.9px; }
+
+    /* Hero */
+    .hero-main { min-height: 1387px; }
+    .hero-text-area { padding-top: 127px; }
+    .hero-cards { padding-top: 80px; }
+    .hero-card-value { font-size: 53px; line-height: 59px; }
+    .hero-card-image { height: 308px; }
+    .cta-dot { width: 13px; height: 13px; }
+
+    /* About */
+    .about { min-height: 869px; }
+    .about-torus { max-width: 762px; }
+
+    /* Search bar */
+    .search-bar { height: 187px; border-radius: 80px 5px 27px 80px; padding: 53px 80px; gap: var(--pad-cards-xl); }
+    .search-icon { width: 55px; height: 55px; }
+
+    /* Section nav arrows */
+    .section-nav-btn { width: 59px; height: 59px; font-size: 21px; }
+
+    /* Outcomes */
+    .outcomes-header { margin-bottom: 53px; }
+    .outcomes-nav-btn { width: 59px; height: 59px; font-size: 21px; }
+    .outcomes-card { height: 733px; }
+    .outcomes-pill-tag { top: 32px; right: 32px; padding: 11px 27px; }
+    .outcomes-overlay { bottom: 32px; left: 32px; padding: 37px 43px; max-width: 507px; }
+    .outcomes-big-stat { font-size: 80px; }
+    .outcomes-read-more { padding: 11px 27px; margin-top: 21px; }
+    .outcomes-stats { bottom: 32px; left: 582px; right: 32px; gap: 16px; }
+    .outcomes-stat-pill { padding: 27px 32px; }
+    .outcomes-stat-num { font-size: 43px; }
+
+    /* Industry */
+    .industry-inner { gap: 107px; }
+    .industry-left { width: 400px; }
+    .industry-icon { width: 37px; height: 37px; }
+    .industry-bg-el { top: 197px; width: 45%; max-width: 853px; }
+
+    /* Partners */
+    .partners-card { padding: 69px 107px; }
+    .partners-group { gap: 53px; }
+    .partners-separator { height: 147px; margin: 0 43px; }
+    .partner-logo-img { max-height: 59px; }
+
+    /* Insights */
+    .hero-card { width: calc((var(--content-width) - var(--pad-cards-l) * 2) / 3); }
+    .insights-cards { gap: 27px; margin-top: 53px; }
+    .insight-card { height: 494px; }
+    .insight-card-text { padding: 43px 43px 27px; }
+    .insight-tag { top: 21px; left: 21px; border-radius: 16px 16px 16px 0; padding: 8px var(--pad-cards-s); }
+    .dot { width: 11px; height: 11px; }
+    .dot.active { width: 21px; border-radius: 11px; }
+
+    /* Contact */
+    .contact-inner { height: 471px; }
+    .contact-video { width: 891px; height: 471px; }
+
+    /* About section */
+    .about-right { width: calc(var(--content-width) * 658 / 1320); }
+
+    /* Footer */
+    .footer-top { margin-bottom: 64px; }
+    .footer-logo-img { height: 48px; }
+    .footer-social a { width: 48px; height: 48px; font-size: 19px; }
+    .footer-legal { font-size: 16px; }
+  }
+
+  /* ===== MOBILE (max-width: 767px) ===== */
+  @media (max-width: 767px) {
+    :root {
+      --margin: 24px;
+      --pad-xl: 40px;
+      --pad-m: 24px;
+      --pad-sm: 20px;
+      --pad-s: 16px;
+      --pad-cards-xxxxl: 24px;
+      --pad-cards-xxl: 20px;
+      --pad-cards-xl: 20px;
+      --pad-cards-ll: 16px;
+      --pad-cards-l: 16px;
+      --pad-cards-m: 12px;
+      --pad-cards-s: 10px;
+      --pad-cards-xs: 6px;
+      --radius-xxxl: 24px;
+      --radius-xxl: 16px;
+      --radius-xl: 12px;
+      --radius-l: 10px;
+      --radius-m: 6px;
+      --radius-s: 4px;
+
+      /* Mobile type scale */
+      --dis-1: 48px;
+      --dis-2: 44px;
+      --h1: 40px;
+      --h2: 32px;
+      --h3: 24px;
+      --h4: 22px;
+      --h5: 18px;
+      --h6: 16px;
+      --p1: 14px;
+      --p2: 16px;
+      --p3: 12px;
+      --cta: 14px;
+      --tag: 12px;
+
+      /* Mobile line heights */
+      --lh-dis-1: 48px;
+      --lh-dis-2: 48px;
+      --lh-h1: 44px;
+      --lh-h2: 32px;
+      --lh-h3: 28px;
+      --lh-h4: 24px;
+      --lh-h5: 22px;
+      --lh-h6: 18px;
+      --lh-p1: 16px;
+      --lh-p1-s: 16px;
+      --lh-p1-semi: 18px;
+      --lh-p2: 20px;
+      --lh-p3: 14px;
+      --lh-cta: 16px;
+      --lh-tag: 14px;
+
+      --content-width: 100%;
+    }
+
+    /* Overflow safety net: force all major sections to clip any
+       absolute children or wide elements that might leak out.
+       NOTE: avoid 100vw — it includes scrollbar width on some browsers
+       and actually causes horizontal overflow. Use 100% instead. */
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100%;
+    }
+    .nav,
+    .hero,
+    .about,
+    .ai-search,
+    .outcomes,
+    .industry,
+    .partners,
+    .insights,
+    .insights-wrap,
+    .contact,
+    .footer,
+    .industry-partners-wrap {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* Nav mobile — simple top bar, no floating pill bg */
+    .nav { padding-top: 16px; padding-bottom: 16px; }
+    .nav.scrolled { padding-top: 12px; padding-bottom: 12px; background: rgba(6, 23, 103, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav.scrolled.over-light { background: rgba(6, 23, 103, 0.92); }
+    .nav-inner,
+    .nav.scrolled .nav-inner {
+      width: 100%;
+      padding: 0 var(--margin);
+      background: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .nav-logo-img { height: 24px; }
+    .nav-menu { display: none; }
+    /* Hover-only dropdowns are useless on touch and their fixed wide
+       panels can overflow the viewport — remove them entirely on mobile. */
+    .nav-dropdown { display: none !important; }
+
+    /* Hamburger placeholder */
+    .nav-inner::after {
+      content: '\2630';
+      color: var(--white);
+      font-size: 24px;
+      margin-left: auto;
+    }
+
+    /* Hero mobile */
+    .hero-video-desktop { display: none; }
+    .hero-video-mobile {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero {
+      padding: 0 var(--margin);
+      height: 100vh;
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-main {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-text-area {
+      height: auto;
+      padding-top: 70px;
+      padding-bottom: 0;
+      gap: 12px;
+      text-align: center;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .hero h1 { font-size: var(--dis-1); line-height: var(--lh-dis-1); }
+    .hero-subtitle { font-size: var(--p1); line-height: var(--lh-p1); text-align: center; }
+    .hero-cards {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: visible;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 12px;
+      margin-top: auto;
+      padding-bottom: 24px;
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 100%;
+    }
+    .hero-cards::-webkit-scrollbar { display: none; }
+    .hero-cards { scrollbar-width: none; }
+    .hero-main { min-width: 0; max-width: 100%; }
+    /* First card wider, subsequent narrower, per Figma. */
+    .hero-card {
+      flex: 0 0 auto;
+      width: 240px;
+      scroll-snap-align: start;
+    }
+    .hero-card:first-child {
+      width: 300px;
+    }
+    .hero-card-content { padding: 16px; }
+    .hero-card-value { font-size: 24px; line-height: 28px; }
+    .hero-card-label { font-size: 12px; line-height: 16px; }
+    .hero-card-image { height: 0; display: none; }
+    .cta-dot { width: 8px; height: 8px; }
+
+    /* About mobile — torus at 80% width */
+    .about-torus {
+      position: absolute;
+      bottom: 0;
+      left: -5%;
+      width: 80%;
+      max-width: 340px;
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .about {
+      min-height: auto;
+      padding: var(--pad-xl) var(--margin) calc(80vw * 0.648 + 20px);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 767px) and (min-width: 480px) {
+      .about {
+        padding-bottom: 240px; /* cap for larger mobile */
+      }
+    }
+    .about-inner {
+      position: relative;
+      z-index: 2; /* text sits above torus */
+    }
+    .about-inner {
+      width: 100%;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .about-left { flex: none; width: 100%; }
+    .about-right { width: 100%; flex-shrink: initial; gap: 24px; }
+    .about-title {
+      color: var(--white);
+    }
+    .about-desc {
+      color: var(--white);
+    }
+    .services-list { gap: 0; }
+    .services-list li {
+      font-size: 16px;
+      line-height: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+      transform: none !important; /* no hover shift on mobile */
+    }
+    .services-list li:last-child {
+      border-bottom: none;
+    }
+    .services-list li::before {
+      content: none; /* drop the desktop dot */
+    }
+    .services-icon,
+    .services-chevron {
+      display: block;
+      flex-shrink: 0;
+    }
+    .services-icon {
+      width: 26px;
+      height: 26px;
+      color: var(--electric-blue);
+    }
+    .services-text {
+      flex: 1;
+      color: var(--white);
+      font-weight: 400;
+    }
+    .services-chevron {
+      width: 12px;
+      height: 18px;
+      color: rgba(255,255,255,0.6);
+      margin-left: auto;
+    }
+
+    /* AI Search mobile */
+    .ai-search-wrap { padding: var(--pad-xl) var(--margin); }
+    .ai-search-inner { width: 100%; }
+    .search-bar {
+      flex-direction: column;
+      height: auto;
+      border-radius: var(--radius-xxl);
+      padding: 24px 20px;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .search-icon { display: none; }
+    .search-text {
+      font-size: var(--p1);
+      text-align: center;
+    }
+    .search-select {
+      width: 100%;
+      text-align: center;
+    }
+    .search-cta {
+      margin-left: 0;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Outcomes mobile — carousel with horizontal scroll + dots */
+    .outcomes { padding: 40px 0; overflow: hidden; }
+    .outcomes-inner { width: 100%; padding: 0 var(--margin); }
+    .outcomes-header { margin-bottom: 20px; }
+    .outcomes-nav-btn { width: 36px; height: 36px; font-size: 14px; }
+    .outcomes-cards {
+      display: flex !important;
+      flex-direction: row;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 12px;
+      margin: 0 calc(-1 * var(--margin));
+      padding: 0 var(--margin) 4px;
+      scroll-padding-left: var(--margin);
+      scrollbar-width: none;
+    }
+    .outcomes-cards::-webkit-scrollbar { display: none; }
+    /* Figma: 320×480-ish cards on mobile; first wider, rest narrower
+       per the Figma spec. Cap width to a sensible mobile size. */
+    .outcomes-card,
+    .outcomes-card--extra {
+      display: block !important;
+      flex: 0 0 auto;
+      width: 80%;
+      max-width: 320px;
+      scroll-snap-align: start;
+    }
+    .outcomes-card--extra {
+      width: 65%;
+      max-width: 263px;
+    }
+    .outcomes-pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .outcomes-card { height: 480px; border-radius: 16px; }
+    .outcomes-pill-tag { font-size: 10px; padding: 5px 12px; top: 12px; right: 12px; white-space: normal; max-width: 130px; text-align: right; line-height: 1.3; }
+    .outcomes-overlay { bottom: 16px; left: 16px; padding: 16px 18px; max-width: 200px; }
+    .outcomes-big-stat { font-size: 36px; }
+    .outcomes-overlay-label { font-size: 11px; }
+    .outcomes-read-more { margin-top: 10px; padding: 6px 14px; font-size: 11px; }
+    .outcomes-stats { bottom: 16px; left: 16px; right: 16px; gap: 8px; flex-direction: row; }
+    .outcomes-stat-pill { padding: 10px 12px; }
+    .outcomes-stat-num { font-size: 22px; }
+    .outcomes-stat-label { font-size: 11px; margin-top: 2px; }
+
+    /* Industry mobile — horizontal scroll slider per Figma design */
+    .industry { padding: 40px 0; }
+    .industry-bg-el { top: 110px; width: 100%; max-width: 100%; }
+    .industry-inner {
+      width: 100%;
+      flex-direction: column;
+      gap: 20px;
+      padding: 0 var(--margin);
+    }
+    .industry-left { width: 100%; }
+    .industry-subtitle { margin-top: 12px; font-size: 14px; line-height: 18px; }
+    .industry-right {
+      display: flex;
+      grid-template-columns: none;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      column-gap: 0;
+      gap: 12px;
+      margin: 0 calc(-1 * var(--margin));
+      padding: 0 var(--margin) 8px;
+      scroll-padding-left: var(--margin);
+    }
+    .industry-right::-webkit-scrollbar { display: none; }
+    .industry-right { scrollbar-width: none; }
+    /* Let industry-col's children flow directly into the scroll row */
+    .industry-col { display: contents; }
+    .industry-item {
+      flex: 0 0 auto;
+      width: 170px;
+      height: 124px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 0;
+      padding: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--white);
+      scroll-snap-align: start;
+    }
+    .industry-col:first-child .industry-item:last-child,
+    .industry-col:last-child .industry-item:last-child {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .industry-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: auto;
+    }
+
+    /* Partners mobile */
+    .partners { padding: 0 20px 48px; }
+    .partners-inner { width: 100%; }
+    .partners-title { margin-bottom: 24px; }
+    .partners-card { flex-direction: column; padding: 32px 24px; gap: 28px; border-radius: 20px; }
+    .partners-group { flex-wrap: wrap; gap: 24px; justify-content: center; }
+    .partners-separator { display: none; }
+    .partner-logo-img { max-height: 32px; }
+
+    /* Insights mobile — horizontal scroll slider */
+    .insights-wrap { padding: 40px 0; }
+    .insights-inner { width: 100%; padding: 0 var(--margin); }
+    .insights-cards {
+      flex-direction: row;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 16px;
+      margin: 24px calc(-1 * var(--margin)) 0;
+      padding: 0 var(--margin) 8px;
+      scroll-padding-left: var(--margin);
+    }
+    .insights-cards::-webkit-scrollbar { display: none; }
+    .insights-cards { scrollbar-width: none; }
+    .insight-card {
+      flex: 0 0 auto;
+      width: 85%;
+      max-width: 320px;
+      height: 320px;
+      border-radius: 16px;
+      scroll-snap-align: start;
+    }
+    .insight-card-text { padding: 20px 20px 12px; }
+    .insight-tag { top: 12px; left: 12px; }
+    .section-nav-btn { width: 36px; height: 36px; font-size: 14px; }
+
+    /* Contact mobile */
+    .contact { padding: var(--pad-xl) var(--margin); }
+    .contact-inner {
+      width: 100%;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .contact-right { display: none; }
+
+    /* Footer mobile */
+    .footer { padding: var(--pad-xl) var(--margin) var(--pad-m); }
+    .footer-inner { width: 100%; }
+    .footer-top { flex-direction: column; gap: 32px; margin-bottom: 32px; }
+    .footer-links { flex-wrap: wrap; gap: 20px; }
+    .footer-links a { font-size: 14px; }
+    .footer-bottom { flex-direction: column; gap: 24px; align-items: flex-start; }
+    .footer-legal { flex-wrap: wrap; gap: 12px; }
+    .footer-social a { width: 32px; height: 32px; font-size: 12px; }
+  }
+
+  /* ===== BREAKPOINT BADGE ===== */
+  .bp-badge {
+    position: fixed;
+    bottom: 16px; right: 16px;
+    background: rgba(0,0,0,0.85);
+    color: var(--electric-blue);
+    padding: 8px 16px;
+    border-radius: var(--radius-m);
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 9999;
+    font-family: monospace;
+  }
+  .bp-badge::after { content: '1440px'; }
+  @media (max-width: 767px) { .bp-badge::after { content: 'Mobile'; } }
+  @media (min-width: 1600px) { .bp-badge::after { content: '1600px'; } }
+  @media (min-width: 1700px) { .bp-badge::after { content: '1700px'; } }
+  @media (min-width: 1920px) { .bp-badge::after { content: '1920px'; } }
+</style>
+</head>
+<body>
+
+<div class="bp-badge"></div>
+
+<!-- Hidden SVG filter: converts pixel luminance to alpha.
+     Used on Safari for `.about-torus` video because Safari doesn't
+     render WebM alpha channel — we reconstruct transparency from
+     the brightness of each pixel on the black background. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="luma-to-alpha" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.2126 0.7152 0.0722 0 0"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Nav -->
+<nav class="nav section-pad">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="images/Logo.svg" alt="Sutherland" class="nav-logo-img">
+    </div>
+    <div class="nav-menu">
+      <div class="nav-links-pill">
+        <div class="nav-item nav-item--dropdown">
+          <a href="#" class="nav-item-link">Capabilities</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-grid">
+                <div class="nav-dropdown-col">
+                  <div class="nav-dropdown-heading">
+                    <svg class="nav-dropdown-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="4" width="16" height="16" rx="2"/>
+                      <rect x="9" y="9" width="6" height="6"/>
+                      <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+                    </svg>
+                    <span>AI &amp; Technology</span>
+                  </div>
+                  <ul class="nav-dropdown-list">
+                    <li><a href="#">Artificial Intelligence</a></li>
+                    <li><a href="#">Cloud &amp; Infrastructure</a></li>
+                    <li><a href="#">Consulting &amp; Transformation</a></li>
+                    <li><a href="#">Data &amp; Analytics</a></li>
+                    <li><a href="#">Digital Engineering</a></li>
+                    <li><a href="#">Enterprise Applications</a></li>
+                    <li><a href="#">Proprietary Platforms</a></li>
+                  </ul>
+                </div>
+                <div class="nav-dropdown-col">
+                  <div class="nav-dropdown-heading">
+                    <svg class="nav-dropdown-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="3"/>
+                      <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+                    </svg>
+                    <span>Intelligent Operations</span>
+                  </div>
+                  <ul class="nav-dropdown-list">
+                    <li><a href="#">BPaaS</a></li>
+                    <li><a href="#">Customer Experience (CX)</a></li>
+                    <li><a href="#">Finance &amp; Accounting</a></li>
+                    <li><a href="#">HR Operations</a></li>
+                    <li><a href="#">Industry Solutions</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item nav-item--dropdown">
+          <a href="#" class="nav-item-link">Industries</a>
+          <div class="nav-dropdown nav-dropdown--industries">
+            <div class="nav-dropdown-panel">
+              <ul class="nav-dropdown-list">
+                <li><a href="#">Banking and Financial Services</a></li>
+                <li><a href="#">Communications, Media and Entertainment</a></li>
+                <li><a href="#">High Tech</a></li>
+                <li><a href="#">Healthcare</a></li>
+                <li><a href="#">Insurance</a></li>
+                <li><a href="#">Manufacturing</a></li>
+                <li><a href="#">Mortgage Services</a></li>
+                <li><a href="#">Resources, Energy &amp; Utilities</a></li>
+                <li><a href="#">Retail and Consumer Goods</a></li>
+                <li><a href="#">Travel, Transportation, Hospitality &amp; Logistics</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <a href="#">Outcomes</a>
+        <a href="#">Impact</a>
+        <a href="#">About</a>
+      </div>
+      <div class="nav-search">
+        <span class="nav-search-text">Search</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="white" stroke-width="1.5"/><path d="M11 11l3 3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <button class="nav-contact">Contact</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <video class="hero-video hero-video-desktop" autoplay muted loop playsinline webkit-playsinline preload="auto">
+    <source src="images/desktop.webm" type="video/webm">
+    <source src="images/desktop.mp4" type="video/mp4">
+  </video>
+  <video class="hero-video hero-video-mobile" autoplay muted loop playsinline webkit-playsinline preload="auto">
+    <source src="images/mobile.webm" type="video/webm">
+    <source src="images/mobile.mp4" type="video/mp4">
+  </video>
+  <div class="hero-main">
+    <div class="hero-text-area">
+      <h1>Digital<br>Outcomes</h1>
+      <p class="hero-subtitle">A digital and business transformation company focused on<br>what matters most: <strong>measurable outcomes.</strong></p>
+      <a href="#" class="cta-light-blue"><span class="cta-dot"></span> Explore</a>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-content">
+          <video class="hero-card-video" muted loop playsinline preload="auto">
+            <source src="images/bg_video.webm" type="video/webm">
+          </video>
+          <div class="hero-card-overlay"></div>
+          <div class="hero-card-stat-row">
+            <span class="hero-card-value">$500M</span>
+            <span class="hero-card-label">Annual written insurance premiums</span>
+          </div>
+        </div>
+        <div class="hero-card-image"><img src="images/stats1.jpg" alt=""></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-content">
+          <video class="hero-card-video" muted loop playsinline preload="auto">
+            <source src="images/bg_video.webm" type="video/webm">
+          </video>
+          <div class="hero-card-overlay"></div>
+          <div class="hero-card-stat-row">
+            <span class="hero-card-value">60%</span>
+            <span class="hero-card-label">Margin improvement through intelligent automation</span>
+          </div>
+        </div>
+        <div class="hero-card-image"><img src="images/stats2.jpg" alt=""></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-content">
+          <video class="hero-card-video" muted loop playsinline preload="auto">
+            <source src="images/bg_video.webm" type="video/webm">
+          </video>
+          <div class="hero-card-overlay"></div>
+          <div class="hero-card-stat-row">
+            <span class="hero-card-value">25%</span>
+            <span class="hero-card-label">Uplift in customer delight through digital CX transformation</span>
+          </div>
+        </div>
+        <div class="hero-card-image"><img src="images/stats3.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <h2 class="about-title">Human centered design<br>meets technology</h2>
+    </div>
+    <div class="about-right">
+      <ul class="services-list">
+        <li>
+          <svg class="services-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+          </svg>
+          <span class="services-text">Artificial Intelligence</span>
+          <svg class="services-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </li>
+        <li>
+          <svg class="services-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.77A6 6 0 0 0 4.5 12.5 4 4 0 0 0 6.5 19h11z"/>
+          </svg>
+          <span class="services-text">Cloud</span>
+          <svg class="services-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </li>
+        <li>
+          <svg class="services-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="20" x2="4" y2="10"/>
+            <line x1="10" y1="20" x2="10" y2="4"/>
+            <line x1="16" y1="20" x2="16" y2="13"/>
+            <line x1="3" y1="20" x2="21" y2="20"/>
+          </svg>
+          <span class="services-text">Data &amp; Analytics</span>
+          <svg class="services-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </li>
+        <li>
+          <svg class="services-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.8 5.4a3 3 0 0 0 1.8 1.8L21 12l-5.4 1.8a3 3 0 0 0-1.8 1.8L12 21l-1.8-5.4a3 3 0 0 0-1.8-1.8L3 12l5.4-1.8a3 3 0 0 0 1.8-1.8L12 3z"/>
+          </svg>
+          <span class="services-text">Digital Engineering</span>
+          <svg class="services-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </li>
+        <li>
+          <svg class="services-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span class="services-text">Customer Experience</span>
+          <svg class="services-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </li>
+        <li>
+          <svg class="services-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="services-text">Business Process as a Service</span>
+          <svg class="services-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </li>
+      </ul>
+      <p class="about-desc">Where digital engineering meets business operations.<br>Designed and delivered for real impact.</p>
+    </div>
+  </div>
+  <video class="about-torus" muted loop playsinline preload="auto">
+    <source src="images/services_3d.webm" type="video/webm">
+  </video>
+</section>
+
+<!-- AI Search -->
+<section class="ai-search nav-light-bg">
+  <div class="ai-search-wrap">
+    <div class="ai-search-inner">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.5 3.5L17 8l-3.5 1.5L12 13l-1.5-3.5L7 8l3.5-1.5L12 3z" fill="#26235d"/></svg>
+        <span class="search-text">How can I improve</span>
+        <select class="search-select"><option>Select your goal</option></select>
+        <span class="search-text">outcomes in</span>
+        <select class="search-select"><option>Select our Industry</option></select>
+        <button class="search-cta"><span class="cta-dot" style="background:var(--electric-blue)"></span> Discover Outcomes</button>
+      </div>
+      <p class="search-powered">Powered by <strong>Google Gemini</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- Outcomes in Action -->
+<section class="outcomes nav-light-bg">
+  <div class="outcomes-inner">
+    <div class="outcomes-header">
+      <h2 class="section-title">Digital Outcomes in action</h2>
+      <div class="outcomes-nav">
+        <button class="outcomes-nav-btn" aria-label="Previous">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9L11 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="outcomes-nav-btn" aria-label="Next">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4L12 9L7 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="outcomes-cards">
+      <div class="outcomes-card">
+        <img class="outcomes-card-img" src="images/casestudy.jpg" alt="Airline airport terminal">
+        <div class="outcomes-pill-tag">Margin improvement for a leading airline</div>
+        <div class="outcomes-overlay">
+          <div class="outcomes-big-stat">60%</div>
+          <div class="outcomes-overlay-label">Margin improvement for a leading airline through intelligent automation and digital modernization.</div>
+          <a href="#" class="outcomes-read-more"><span class="cta-dot"></span> Read More</a>
+        </div>
+        <div class="outcomes-stats">
+          <div class="outcomes-stat-pill">
+            <div class="outcomes-stat-num">$5M</div>
+            <div class="outcomes-stat-label">New Revenue</div>
+          </div>
+          <div class="outcomes-stat-pill">
+            <div class="outcomes-stat-num">35%</div>
+            <div class="outcomes-stat-label">TCO Reduction</div>
+          </div>
+          <div class="outcomes-stat-pill">
+            <div class="outcomes-stat-num">96%</div>
+            <div class="outcomes-stat-label">Regression Automation Coverage</div>
+          </div>
+        </div>
+      </div>
+      <div class="outcomes-card outcomes-card--extra">
+        <img class="outcomes-card-img" src="images/casestudy.jpg" alt="">
+        <div class="outcomes-pill-tag">Revenue uplift via intelligent automation</div>
+        <div class="outcomes-overlay">
+          <div class="outcomes-big-stat">$5M</div>
+          <div class="outcomes-overlay-label">New revenue unlocked through AI-driven process transformation and smart workflow orchestration.</div>
+          <a href="#" class="outcomes-read-more"><span class="cta-dot"></span> Read More</a>
+        </div>
+        <div class="outcomes-stats">
+          <div class="outcomes-stat-pill">
+            <div class="outcomes-stat-num">35%</div>
+            <div class="outcomes-stat-label">TCO Reduction</div>
+          </div>
+          <div class="outcomes-stat-pill">
+            <div class="outcomes-stat-num">60%</div>
+            <div class="outcomes-stat-label">Margin Improvement</div>
+          </div>
+          <div class="outcomes-stat-pill">
+            <div class="outcomes-stat-num">96%</div>
+            <div class="outcomes-stat-label">Automation Coverage</div>
+          </div>
+        </div>
+      </div>
+      <div class="outcomes-card outcomes-card--extra">
+        <img class="outcomes-card-img" src="images/casestudy.jpg" alt="">
+        <div class="outcomes-pill-tag">Automation coverage at scale</div>
+        <div class="outcomes-overlay">
+          <div class="outcomes-big-stat">96%</div>
+          <div class="outcomes-overlay-label">Regression automation coverage achieved through end-to-end digital engineering modernization.</div>
+          <a href="#" class="outcomes-read-more"><span class="cta-dot"></span> Read More</a>
+        </div>
+        <div class="outcomes-stats">
+          <div class="outcomes-stat-pill">
+            <div class="outcomes-stat-num">$5M</div>
+            <div class="outcomes-stat-label">New Revenue</div>
+          </div>
+          <div class="outcomes-stat-pill">
+            <div class="outcomes-stat-num">35%</div>
+            <div class="outcomes-stat-label">TCO Reduction</div>
+          </div>
+          <div class="outcomes-stat-pill">
+            <div class="outcomes-stat-num">60%</div>
+            <div class="outcomes-stat-label">Margin Improvement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="outcomes-pagination">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Industry Focus + Partners (shared bg element wrapper) -->
+<div class="industry-partners-wrap nav-light-bg">
+<img class="industry-bg-el" src="images/bg_element1.jpg" alt="">
+
+<section class="industry">
+  <div class="industry-inner">
+    <div class="industry-left">
+      <h2 class="section-title">Industry Focus</h2>
+      <p class="industry-subtitle">Backed by nearly four decades of expertise, we engineer AI-ready digital foundations.</p>
+    </div>
+    <div class="industry-right">
+      <div class="industry-col">
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/Banking%20%26%20Financial%20Services.svg" alt="">
+          <span>Banking &amp; Financial Services</span>
+        </div>
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/Frame%202147224433.svg" alt="">
+          <span>Resources, Energy &amp; Utilities</span>
+        </div>
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/Insurance.svg" alt="">
+          <span>Insurance</span>
+        </div>
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/Mortgage%20Services.svg" alt="">
+          <span>Mortgage Services</span>
+        </div>
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/High%20Tech.svg" alt="">
+          <span>High Tech</span>
+        </div>
+      </div>
+      <div class="industry-col">
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/Communications%2C%20Media%20%26%20Entertainment.svg" alt="">
+          <span>Communications, Media &amp; Entertainment</span>
+        </div>
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/Healthcare.svg" alt="">
+          <span>Healthcare</span>
+        </div>
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/Manufacturing.svg" alt="">
+          <span>Manufacturing</span>
+        </div>
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/Retail%20%26%20Consumer%20Goods.svg" alt="">
+          <span>Retail &amp; Consumer Goods</span>
+        </div>
+        <div class="industry-item">
+          <img class="industry-icon" src="images/industries/Travel%2C%20Transportation%2C%20Hospitality%20%26%20Logistics.svg" alt="">
+          <span>Travel, Transportation, Hospitality &amp; Logistics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section class="partners">
+  <div class="partners-inner">
+    <h2 class="partners-title">Partners</h2>
+    <div class="partners-card">
+      <div class="partners-group">
+        <img class="partner-logo-img" src="images/p1.png" alt="Google">
+        <img class="partner-logo-img" src="images/p2.png" alt="Oracle">
+        <img class="partner-logo-img" src="images/p3.png" alt="Microsoft">
+      </div>
+      <img class="partners-separator" src="images/vertical_separator.png" alt="">
+      <div class="partners-group">
+        <img class="partner-logo-img" src="images/p4.png" alt="ISG">
+        <img class="partner-logo-img" src="images/p5.png" alt="Everest Group">
+        <img class="partner-logo-img" src="images/p6.png" alt="HFS">
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end .industry-partners-wrap -->
+
+<!-- Insights -->
+<section class="insights">
+  <div class="insights-wrap nav-light-bg">
+    <div class="insights-inner">
+      <div class="section-header">
+        <h2 class="section-title">Insights</h2>
+        <div class="section-nav">
+          <button class="section-nav-btn" aria-label="Previous">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9L11 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="section-nav-btn" aria-label="Next">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4L12 9L7 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="insights-cards">
+        <div class="insight-card">
+          <div class="insight-card-text">
+            <h3 class="insight-title">Turning cloud cost<br>chaos into advantage</h3>
+          </div>
+          <div class="insight-image">
+            <img src="images/insight1.jpg" alt="Turning cloud cost chaos into advantage">
+            <span class="insight-tag">Blog</span>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-card-text">
+            <h3 class="insight-title">Beyond efficiency:<br>The value spectrum of AI</h3>
+          </div>
+          <div class="insight-image">
+            <img src="images/insight2.jpg" alt="Beyond efficiency: The value spectrum of AI">
+            <span class="insight-tag">Podcast</span>
+          </div>
+        </div>
+      </div>
+      <div class="insights-pagination">
+        <div class="dot"></div>
+        <div class="dot active"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="contact-text">
+        <h2 class="contact-title">Lets talk outcomes</h2>
+        <p class="contact-desc">Be it optimizing or reimagining your business, we design, build, and run operations that deliver real, measurable business results.</p>
+      </div>
+      <a href="#" class="cta-light-blue"><span class="cta-dot"></span> Connect with us</a>
+    </div>
+    <div class="contact-right">
+      <video class="contact-video" autoplay loop muted playsinline>
+        <source src="images/Mobius_O_Clock turn.webm" type="video/webm">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Locations</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-logo">
+        <img src="images/Logo.svg" alt="Sutherland" class="footer-logo-img">
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social">
+        <a href="#">&#9737;</a>
+        <a href="#">in</a>
+        <a href="#">X</a>
+        <a href="#">f</a>
+      </div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a><span>|</span>
+        <a href="#">Cookie Policy</a><span>|</span>
+        <a href="#">Terms of Use</a><span>|</span>
+        <a href="#">Sitemap</a><span>|</span>
+        <a href="#">Cookie Preferences</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    const nav = document.querySelector('.nav');
+    const lightSections = document.querySelectorAll('.nav-light-bg');
+    const NAV_HEIGHT = 80; // approx height of scrolled nav
+
+    // Single scroll handler: toggles `.scrolled` past a small offset, and
+    // toggles `.over-light` when any tagged section is currently under the
+    // nav. Uses getBoundingClientRect — works identically in Safari,
+    // Chrome, Firefox (IntersectionObserver with negative-% rootMargin
+    // behaves inconsistently in Safari).
+    const onScroll = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+
+      let overLight = false;
+      for (const el of lightSections) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= NAV_HEIGHT && rect.bottom > 0) {
+          overLight = true;
+          break;
+        }
+      }
+      nav.classList.toggle('over-light', overLight);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
+
+    // Force-play hover videos on mouseenter (guards against blocked autoplay)
+    document.querySelectorAll('.hero-card').forEach(card => {
+      const video = card.querySelector('.hero-card-video');
+      if (!video) return;
+      card.addEventListener('mouseenter', () => {
+        video.currentTime = 0;
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => video.pause());
+    });
+
+    // About section: services_3d plays while a services-list item is
+    // hovered, capped at 500ms per hover. Pauses at current frame otherwise.
+    //
+    // Safari doesn't support WebM alpha channel, so for Safari we swap
+    // the source to the HEVC MP4 (which has native alpha support in
+    // Safari). Other browsers keep using the WebM which works natively.
+    const aboutVideo = document.querySelector('.about-torus');
+    const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
+      && !/(CriOS|FxiOS|EdgiOS)/i.test(navigator.userAgent);
+    if (aboutVideo) {
+      if (isSafari) {
+        aboutVideo.innerHTML = '<source src="images/services_3d.mp4" type="video/mp4">';
+        aboutVideo.load();
+      }
+      let pauseTimer;
+      const play = () => {
+        clearTimeout(pauseTimer);
+        const p = aboutVideo.play();
+        if (p && p.catch) p.catch(() => {});
+        pauseTimer = setTimeout(() => aboutVideo.pause(), 500);
+      };
+      const pause = () => {
+        clearTimeout(pauseTimer);
+        aboutVideo.pause();
+      };
+      document.querySelectorAll('.services-list li').forEach(li => {
+        li.addEventListener('mouseenter', play);
+        li.addEventListener('mouseleave', pause);
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
